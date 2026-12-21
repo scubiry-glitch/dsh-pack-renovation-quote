@@ -1,0 +1,15 @@
+{
+ "id": "renovation-local-knowledge",
+ "version": "0.1.0",
+ "schemaVersion": 2,
+ "kind": "files",
+ "capabilities": [
+  "read"
+ ],
+ "freshness": "static",
+ "scopes": [
+  "experts",
+  "scenarios",
+  "shared"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "renovation-quote",
+  "version": "0.2.1",
+  "schemaVersion": 2,
+  "name": "装修报价领域包",
+  "description": "装修报价业务链领域能力包（规划方案 v0.7 定稿）：人工访谈逐字稿整理（renovation-interview）、资管投入回报测算（asset-manager-craft，工艺对齐 zhijian-rent-pricing）、客户营销向报价方案报告+自检硬门+机器人出单（quote-proposal-craft）、案例内容创作（case-content-craft）与全流程编排（renovation-quote-flow）。数据事实源为报价机器人后端（designdev）实时接口，包内不维护第二份物料台账；机器人接口契约引用 knowledge/shared/quote-bot/ 最新文档，后端更新只换共享文件，包不发版。增项边界（v0.7 拍板）：接受「版本无此物料即不能报」，拆改服务物料未覆盖时进待确认项，包内不预建无数据源模型。0.1.0：首版骨架——5 技能 + 7 专家 + 编排场景 + 团队模板 + 输出模板 + 质量门禁 + references 七件套。",
+  "caliberDeclarations": {
+    "机器人API": "designdev 报价机器人实时接口口径（options/match-packages/generate-quote/recalculate/GET quote）",
+    "租金行情": "引用 zhijian-realestate 数据通道口径（政研通/贝壳，降级披露）",
+    "智见数据": "智见点评运营总监把关口径，provenance 四要素"
+  }
+}

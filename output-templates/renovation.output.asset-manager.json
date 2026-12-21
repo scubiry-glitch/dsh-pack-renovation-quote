@@ -1,0 +1,76 @@
+{
+ "id": "renovation.output.asset-manager",
+ "version": "0.1.0",
+ "schemaVersion": 2,
+ "media": [
+  "markdown",
+  "html",
+  "pdf"
+ ],
+ "sections": [
+  {
+   "id": "结论先行（推荐方案+回本周期）",
+   "required": true,
+   "requires": [
+    "source",
+    "caliber"
+   ]
+  },
+  {
+   "id": "标的与假设（A 系列编号）",
+   "required": true,
+   "requires": [
+    "source",
+    "caliber"
+   ]
+  },
+  {
+   "id": "租金行情对标（挂牌/成交分列，降级披露）",
+   "required": true,
+   "requires": [
+    "source",
+    "caliber"
+   ]
+  },
+  {
+   "id": "三方案年度净现金流对比",
+   "required": true,
+   "requires": [
+    "source",
+    "caliber"
+   ]
+  },
+  {
+   "id": "敏感性分析（租金涨幅/空置天数）",
+   "required": true,
+   "requires": [
+    "source",
+    "caliber"
+   ]
+  },
+  {
+   "id": "风险与限制（KP）",
+   "required": true,
+   "requires": [
+    "source",
+    "caliber"
+   ]
+  },
+  {
+   "id": "证据清单",
+   "required": true,
+   "requires": [
+    "source",
+    "caliber"
+   ]
+  }
+ ],
+ "renderModes": {
+  "discussion": {
+   "anonymize": true
+  },
+  "final": {
+   "anonymize": false
+  }
+ }
+}

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{报告标题}} · 租赁方案与租金行情报告</title>
+<!--
+  ============================================================
+  装修报价领域包 · 资管测算报告模板 v2（credit-policy 风格；与 zhijian-realestate rent-pricing-credit-template 同源）
+  ============================================================
+  骨架来源：《龙港新村21号502-租赁方案与租金行情报告》六段骨架
+  （速览 / 01 标的口径 / 02 行情分层 / 03 方案测算 / 04 敏感度 / 05 建议 / 06 来源与局限）
+  视觉来源：zhijian-credit-policy-v1.html（深青主轴、暖白纸底、章眼编号、卡片数字带）
+
+  与 asset-manager-craft 报告结构（及 zhijian-rent-pricing v3 数据契约）的字段映射：
+    封面 cv-nums           <- headline[]（4 个承重数字，第 4 个固定为最新市场层锚点）
+    速览表                 <- cases[]（每案一句结论 + 关键数字）
+    01 假设表 / 参数表      <- subject + assumptions[]（A 编号假设逐条可溯）
+    02.1 小区级            <- comparable / 截图与检索样本（通道不可得时用 claw 缺口卡，不造数）
+    02.2 城市级新数据       <- market.city[]（每行带环比与来源月）
+    02.3 商圈级对照        <- market.district[]（通道不可复取时整表降级为「对照」并标注）
+    02.4 趋势              <- trend.months[]；缺月序列时渲染 claw 缺口卡，禁止单点画线
+    03 测算                <- cashflow[][]（第1年/稳态/5年/10年累计 + 回本，全部可复算）
+    图1 累计曲线           <- 由 cashflow 逐点计算 SVG polyline（本文件含坐标算法示例）
+    04 敏感度              <- sensitivity（成本/工期/空置三表，斜率一句话）
+    05 建议                <- advice[]（决策点→建议→依据三列）
+    06 来源与局限          <- sources[]（本轮取数回执：已取/失败/空序列/对照/沿用）+ 更正说明 + 局限
+
+  硬规则（继承 skill）：
+    * 空序列≠零、失败≠缺口填补：通道失败一律进 06 回执表 + 02 缺口卡；
+    * 每个承重数字必须能在 06 计算明细逐步复算；
+    * 图只在数据足够时绘制；无序列则缺口卡；
+    * 对历史版本数字更正必须在 6.3 显式标注（更正 tag + 原值）；
+    * 单标题、价格卡、可比明细、计算明细、趋势、来源、手机与 A4 均需核对。
+-->
+<style>{{credit-policy-v1.css 原样引入：从 zhijian-credit-policy-v1.html <style> 整体复制，含 @media print 的 coverpage/backcover 规则}}</style>
+</head>
+<body>
+<header class="cover" aria-label="报告封面">
+  <div class="cv-brandrow">
+    <div class="cv-mark">智</div>
+    <div>
+      <div class="cv-brand">98wiki ｜ 智见 · 房地产领域包</div>
+      <div class="cv-brandsub">RENT PRICING &amp; LEASING PLAN REVIEW</div>
+    </div>
+  </div>
+  <div class="cv-main">
+    <p class="cv-kicker">{{场景一句话：租赁方案测算 · 租金行情 · 口径可追溯}}</p>
+    <div class="cv-title">{{报告主标题}}</div>
+    <div class="cv-titlerule"></div>
+    <p class="cv-sub">{{标的：城市·小区·房号 ｜ 面积·户型·楼层·朝向·楼型}}</p>
+    <span class="cv-ver">v{{N}} · {{报告日期}} · 数据分区 {{分区日期}}</span>
+    <div class="cv-quote">「{{结论先行一句话，双引号内}}」</div>
+    <div class="cv-nums">
+      <div class="cv-num"><div class="v">{{承重数字1}}</div><div class="l">{{标签1}}</div></div>
+      <div class="cv-num"><div class="v">{{承重数字2}}</div><div class="l">{{标签2}}</div></div>
+      <div class="cv-num"><div class="v">{{承重数字3}}</div><div class="l">{{标签3}}</div></div>
+      <div class="cv-num"><div class="v">{{市场层锚点（最新数据月）}}</div><div class="l">{{指标名（来源 月，环比）}}</div></div>
+      <div class="cv-cal">口径：{{市场层来源+月}}；测算层为{{假设来源}} · 数字均引自正文，无正文之外数字</div>
+    </div>
+  </div>
+  <div class="cv-bottom">
+    <span>{{结构一句话：速览 + 六章名}}</span>
+    <span>98wiki ｜ 智见 / 行业研究报告</span>
+  </div>
+</header>
+
+<header class="masthead">
+  <div class="kicker">{{标的短名}} · v{{N}} 数据更新版 · 六章 · 口径可追溯</div>
+  <h1>{{完整报告标题}}</h1>
+  <p class="lede">
+    <span class="tag">标的</span>{{一句标的描述}}。
+    <span class="tag">问题</span>{{本报告回答的决策问题}}。
+    <span class="tag">vN 更新</span>{{相对上一版的数据层变化：新增什么来源、什么降级为对照、什么列为待补、是否更正}}。
+    <span class="tag">阅读说明</span>{{测算口径归属 + 公式可复算位置 + 更正标注位置}}。
+  </p>
+</header>
+
+<nav class="toc-strip" aria-label="目录">
+  <a href="#glance"><b>览</b> 速览</a>
+  <a href="#s1"><b>一</b> 标的口径</a>
+  <a href="#s2"><b>二</b> 租金行情</a>
+  <a href="#s3"><b>三</b> 方案测算</a>
+  <a href="#s4"><b>四</b> 敏感度</a>
+  <a href="#s5"><b>五</b> 建议</a>
+  <a href="#s6"><b>六</b> 来源与局限</a>
+</nav>
+
+<main class="sheet">
+
+<section class="pad" id="glance">
+  <h2><span class="sec-no cno">览</span>卷首速览：一页读完</h2>
+  <div class="tbl-wrap scroll avoid-break">
+    <table>
+      <thead><tr><th>{{主体（方案/情形）}}</th><th>一句话结论</th><th>关键数字</th></tr></thead>
+      <tbody><!-- 每案一行：cases[].summary / cases[].keyFigures --></tbody>
+    </table>
+  </div>
+  <div class="verdict">
+    <div class="vt">结论先行</div>
+    <p>{{3-5 句：主结论 + 每案差异的机制解释（谁的费用吃掉谁的节省）+ 时间分界}}</p>
+  </div>
+  <div class="claw"><span class="clt">vN 相对上一版的变化</span>
+    <p>{{① 新增数据源 ② 降级对照项 ③ 待补缺口 ④ 更正项 ⑤ 结论是否变化}}</p>
+  </div>
+</section>
+
+<section class="pad" id="s1">
+  <h2><span class="sec-no">一</span>标的、口径与假设</h2>
+  <div class="tbl-wrap scroll avoid-break">
+    <table><thead><tr><th>项目</th><th>内容</th><th>来源</th></tr></thead>
+      <tbody><!-- subject 行：坐落/户型/楼层/现状/板块归属/业主口径，来源列写 用户提供/截图/推断(A编号) --></tbody></table>
+  </div>
+  <div class="trio avoid-break">
+    <div class="t"><div class="k">{{核心价1}}</div><div class="m">{{标签}}</div><div class="q">{{折合口径}}</div></div>
+    <div class="t"><div class="k">{{核心价2}}</div><div class="m">{{标签}}</div><div class="q">{{折合口径}}</div></div>
+    <div class="t"><div class="k">{{核心回本/收益}}</div><div class="m">{{标签}}</div><div class="q">{{关键条件}}</div></div>
+  </div>
+  <div class="tbl-wrap scroll avoid-break">
+    <table><thead><tr><th>参数</th><th>取值</th><th>说明</th></tr></thead>
+      <tbody><!-- assumptions[]：租约/空置/管理费/改造/租金增长/税费/改造后租金；每行说明列必须写依据或「假设（A编号）」 --></tbody></table>
+  </div>
+  <p class="micro">测算为年度现金流口径（非会计利润）……实际金额以合同、装修报价与税务口径为准。</p>
+</section>
+
+<section class="pad" id="s2">
+  <h2><span class="sec-no">二</span>租金行情：城市级新数据 + 小区/商圈对照</h2>
+
+  <h3>2.1 {{标的}}自身（小区级）</h3>
+  <p>{{通道可得：样本描述与折算；通道不可得：写明失败原因+doctor留档+现有可核验样本}}</p>
+  <div class="tbl-wrap scroll avoid-break">
+    <table><thead><tr><th>口径</th><th>月租金（元）</th><th>折合（元/㎡/月）</th><th>说明</th></tr></thead>
+      <tbody><!-- 小区级样本：截图挂牌 / 业主口径各档 --></tbody></table>
+  </div>
+  <div class="claw"><span class="clt">待补数据（不造数）</span><p>{{缺失项 + 恢复通道的具体动作 + 恢复后的补齐位置}}</p></div>
+
+  <h3>2.2 城市级新数据：{{城市}} {{数据月}}</h3>
+  <div class="tbl-wrap scroll avoid-break">
+    <table><thead><tr><th>指标（{{城市}}，{{月}}）</th><th>数值</th><th>环比</th></tr></thead>
+      <tbody><!-- market.city[]：价格/供给/出租率；环比用 pos/neg 上色 --></tbody></table>
+  </div>
+  <p class="micro">{{来源与口径行：来源全名+发布日+样本口径声明}}</p>
+  <p><b>读数</b>：{{标的假设价 vs 城市均价的结构性位置，写清折价原因，不做点估计推断}}。</p>
+
+  <h3>2.3 商圈级对照（{{状态：新数据 / 上一版数据，本轮通道不可复取}}）</h3>
+  <p>{{若为对照：写明复取探针结果 + 「仅作对照、不作为本轮新增证据」}}</p>
+  <div class="tbl-wrap scroll avoid-break">
+    <table><thead><tr><th>商圈</th><th>成交套均月租</th><th>成交单平米</th><th>成交/挂牌</th><th>{{面积段切片}}</th></tr></thead>
+      <tbody><!-- market.district[] --></tbody></table>
+  </div>
+  <p class="micro">{{样本量与结构性差异声明：不能用商圈切片价要求标的，也不能反过来}}</p>
+
+  <h3>2.4 租金趋势</h3>
+  <div class="claw"><span class="clt">数据缺口 · 不造图</span><p>{{只有拿到连续月序列才渲染 chart-card；写明缺什么层、为什么单点环比不能画线}}</p></div>
+</section>
+
+<section class="pad" id="s3">
+  <h2><span class="sec-no">三</span>方案测算：年度现金流与回本周期</h2>
+  <h3>3.1 参数（{{口径}}）</h3>
+  <div class="tbl-wrap scroll avoid-break">
+    <table><thead><tr><th>方案</th><th>租金</th><th>空置</th><th>费用</th><th>一次性投入</th><th>年有效天数</th></tr></thead>
+      <tbody><!-- 每方案一行；对照方案单独一行 --></tbody></table>
+  </div>
+  <h3>3.2 年度净现金流与累计</h3>
+  <div class="tbl-wrap scroll avoid-break">
+    <table><thead><tr><th>方案</th><th>第1年净现金流</th><th>第2年起每年</th><th>5年累计</th><th>10年累计</th></tr></thead>
+      <tbody><!-- cashflow：负值用 .neg --></tbody></table>
+  </div>
+  <p class="micro">{{主公式 + 第1年与稳态两个代入算式}}</p>
+
+  <h3>3.3 累计净现金流曲线（0–10 年）</h3>
+  <figure class="chart-card avoid-break">
+    <figcaption class="chart-cap">图 1｜{{标题}} · 虚线为{{回本参照}}</figcaption>
+    <!-- SVG：坐标由 cashflow 逐点计算。
+         坐标算法：x = 64 + (760-64)*年/10；y = 352 + (42-352)*max(累计值,0)/650000
+         （示例刻度 0–65 万，按数据自适应）；回本点 x = 64+696*n；
+         对照线若与主线近平行可略去并在 chart-legend 说明。 -->
+    <div class="chart-legend">{{坐标点全部来自公式逐点计算的声明 + 略去的线说明}}</div>
+  </figure>
+
+  <h3>3.4 {{多档租金下的回本}}</h3>
+  <div class="tbl-wrap scroll avoid-break">
+    <table><!-- 低/中/高租金档 × 回本对比 --></table>
+  </div>
+  <div class="verdict"><div class="vt">读数</div>
+    <p>{{胜负手一句话：差距多少、什么条件下反转、时间分界}}</p>
+  </div>
+</section>
+
+<section class="pad" id="s4">
+  <h2><span class="sec-no">四</span>敏感度</h2>
+  <h3>4.1 {{成本}}</h3>
+  <div class="tbl-wrap scroll avoid-break">
+    <table><thead><tr><th>{{成本档}}</th><th>第1年净现金流</th><th>5年累计</th><th>10年累计</th><th>回本</th></tr></thead>
+      <tbody><!-- 更正值加 <span class="tag">更正</span> --></tbody></table>
+  </div>
+  <p class="micro">{{斜率一句话 + 决策含义（轻改造控制的实际意义）}}</p>
+  <h3>4.2 {{工期/空置}}</h3>
+  <div class="tbl-wrap scroll avoid-break"><table><!-- 同构 --></table></div>
+  <div class="claw"><span class="clt">读数</span><p>{{空置-费用对冲、租金涨跌对回本的一阶影响，引用最新市场环比作背景}}</p></div>
+</section>
+
+<section class="pad" id="s5">
+  <h2><span class="sec-no">五</span>建议</h2>
+  <div class="verdict"><div class="vt">一句话</div><p>{{分持有期/情形的行动建议，带价格与回本}}</p></div>
+  <div class="tbl-wrap scroll avoid-break">
+    <table><thead><tr><th>决策点</th><th>建议</th><th>依据</th></tr></thead>
+      <tbody><!-- advice[]：每行 决策点→建议→依据 --></tbody></table>
+  </div>
+</section>
+
+<section class="pad" id="s6">
+  <h2><span class="sec-no">六</span>数据来源与局限</h2>
+  <h3>6.1 本轮取数回执（{{分区日期}}）</h3>
+  <div class="tbl-wrap scroll avoid-break">
+    <table><thead><tr><th>数据</th><th>接口 / 通道</th><th>本轮状态</th><th>口径</th></tr></thead>
+      <tbody><!-- sources[]：状态只用 已取/失败/空序列/对照/沿用 五种 tag --></tbody></table>
+  </div>
+  <h3>6.2 计算明细（可复算）</h3>
+  <div class="tbl-wrap scroll avoid-break">
+    <table><tbody><!-- 每个承重数字一行：输入→算式→结果 --></tbody></table>
+  </div>
+  <h3>6.3 对上一版的更正（vN 审校）</h3>
+  <div class="claw"><span class="clt">更正清单</span><p>{{原值→新值+复算过程；无更正则写「本轮未发现」}}</p></div>
+  <h3>6.4 数据局限（须与结论一并阅读）</h3>
+  <div class="tbl-wrap scroll avoid-break"><table><tbody><!-- 局限两列表 --></tbody></table></div>
+</section>
+
+</main>
+
+<footer class="shell-footer">
+  <div>报告性质：数据参考测算，不构成评估、法律或税务意见。</div>
+  <div>{{数据来源汇总 ｜ 编制：智见 · 房地产领域包（zhijian-realestate）｜ 生成日期 ｜ 待确认标注声明}}</div>
+</footer>
+
+<div class="backcover">
+  <div class="bc-brand">98wiki ｜ 智见 · 房地产领域包</div>
+  <div class="bc-quote">「{{一句话金句}}」</div>
+  <div class="bc-rule"></div>
+  <div class="bc-disc">v{{N}} · {{日期}} · 数据分区 {{分区}}<br>{{三层口径小结：市场层 / 对照层 / 测算层}}</div>
+  <div class="bc-meta">{{标的短名}} ｜ 报告标题</div>
+</div>
+</body></html>

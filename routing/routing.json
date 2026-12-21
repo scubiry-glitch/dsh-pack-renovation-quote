@@ -1,0 +1,43 @@
+{
+ "topics": [
+  {
+   "topic": "装修报价与出单（逐字稿整理、方案报告、机器人出单）",
+   "framework": "renovation-quote-flow",
+   "primaryField": "装修报价",
+   "preferredTags": [
+    "报价",
+    "出单"
+   ]
+  },
+  {
+   "topic": "装修投入回报测算（该不该装/装什么档/回本周期）",
+   "framework": "renovation-quote-flow",
+   "primaryField": "资管测算",
+   "preferredTags": [
+    "资管",
+    "现金流"
+   ]
+  },
+  {
+   "topic": "案例内容创作（自有案例×智见数据→内容 PDF）",
+   "framework": "renovation-quote-flow",
+   "primaryField": "内容运营",
+   "preferredTags": [
+    "案例",
+    "画像"
+   ]
+  }
+ ],
+ "stancePairs": [],
+ "specialRouting": [
+  {
+   "condition": "纯自住、无资管诉求",
+   "action": "资管测算任务标 skipped，访谈→报价→出单直通（pipeline-handoff 降级路径）"
+  }
+ ],
+ "constraints": [
+  "机器人接口契约只引用 knowledge/shared/quote-bot/ 最新文档，包内不复制接口全表",
+  "物料/套餐知识实时调 options/match-packages，技能文档只写口径与纪律",
+  "增项边界（v0.7 拍板）：版本无此物料即不能报，拆改服务未覆盖时进待确认项，不预建公共拆改物料库"
+ ]
+}

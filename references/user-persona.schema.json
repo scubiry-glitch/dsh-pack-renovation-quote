@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "renovation/user-persona.schema.json",
+  "title": "用户画像契约 user-persona",
+  "version": "0.1.0",
+  "type": "object",
+  "required": ["schema_version", "updated_at", "segments"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "0.1.0"},
+    "updated_at": {"type": "string", "description": "聚合时点 YYYY-MM-DD"},
+    "source_window": {"type": "string", "description": "来源样本时间窗，如 2026-10~2026-12"},
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["segment_id", "n", "traits"],
+        "properties": {
+          "segment_id": {"type": "string", "description": "画像段 id"},
+          "n": {"type": "integer", "description": "该段样本数；n<5 的条目只能标 observation，不得作画像结论"},
+          "time_window": {"type": "string"},
+          "traits": {
+            "type": "object",
+            "properties": {
+              "layout": {"type": "string", "description": "户型分布（占比+n）"},
+              "area_band": {"type": "string", "description": "面积段（占比+n）"},
+              "budget_band": {"type": "string", "description": "预算带（占比+n）"},
+              "house_status_mix": {"type": "string", "description": "房况分布"},
+              "payment_preference": {"type": "string", "description": "付款方式偏好（占比+n）"},
+              "decision_focus": {"type": "array", "items": {"type": "string"}, "description": "决策关注点，逐条标 n"}
+            }
+          },
+          "source_refs": {"type": "array", "items": {"type": "string"}, "description": "来源 interview-record.record_id 清单"}
+        }
+      }
+    }
+  },
+  "x-discipline": [
+    "画像=聚合统计，逐条标注样本 n 与时间窗；n<5 不得作为画像结论",
+    "单案例写成「个案展示」不写成「用户画像」",
+    "画像从历史 interview-record 聚合萃取，逐条带 source_refs 可回溯"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+ "id": "renovation.output.proposal",
+ "version": "0.1.0",
+ "schemaVersion": 2,
+ "media": [
+  "markdown",
+  "html",
+  "pdf"
+ ],
+ "sections": [
+  {
+   "id": "结论先行（总价/月付）",
+   "required": true,
+   "requires": [
+    "source",
+    "caliber"
+   ]
+  },
+  {
+   "id": "产品与套餐价值说明",
+   "required": true,
+   "requires": [
+    "source",
+    "caliber"
+   ]
+  },
+  {
+   "id": "物料清单分表",
+   "required": true,
+   "requires": [
+    "source",
+    "caliber"
+   ]
+  },
+  {
+   "id": "付款方案对比（全款/租金分期/贷款）",
+   "required": true,
+   "requires": [
+    "source",
+    "caliber"
+   ]
+  },
+  {
+   "id": "服务承诺与流程",
+   "required": true,
+   "requires": [
+    "source",
+    "caliber"
+   ]
+  },
+  {
+   "id": "风险与待确认项",
+   "required": true,
+   "requires": [
+    "source",
+    "caliber"
+   ]
+  },
+  {
+   "id": "口径与假设",
+   "required": true,
+   "requires": [
+    "source",
+    "caliber"
+   ]
+  }
+ ],
+ "renderModes": {
+  "discussion": {
+   "anonymize": true
+  },
+  "final": {
+   "anonymize": false
+  }
+ }
+}

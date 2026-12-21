@@ -1,0 +1,73 @@
+{
+ "id": "renovation-quote-flow",
+ "version": "0.1.0",
+ "schemaVersion": 2,
+ "domain": "renovation",
+ "intents": [
+  "renovation-quote",
+  "renovation-asset-analysis",
+  "renovation-case-content"
+ ],
+ "requiredCapabilities": [
+  {
+   "capability": "renovation.interview",
+   "minProficiency": 1,
+   "cardinality": 1
+  },
+  {
+   "capability": "renovation.asset-analysis",
+   "minProficiency": 1,
+   "cardinality": 1
+  },
+  {
+   "capability": "renovation.quote",
+   "minProficiency": 1,
+   "cardinality": 1
+  },
+  {
+   "capability": "renovation.review",
+   "minProficiency": 1,
+   "cardinality": 1
+  },
+  {
+   "capability": "renovation.bot-ops",
+   "minProficiency": 1,
+   "cardinality": 1
+  },
+  {
+   "capability": "renovation.content",
+   "minProficiency": 1,
+   "cardinality": 1
+  },
+  {
+   "capability": "renovation.data-supply",
+   "minProficiency": 1,
+   "cardinality": 1
+  }
+ ],
+ "routingPolicy": {
+  "candidateHints": [
+   "renovation-advisor",
+   "asset-manager",
+   "quote-designer",
+   "quote-auditor",
+   "content-writer",
+   "bot-operator",
+   "ops-director"
+  ]
+ },
+ "teamTemplate": "renovation.team.quote-flow",
+ "outputTemplate": "renovation.output.proposal",
+ "qualityPolicy": "renovation.quality",
+ "knowledgePolicy": {
+  "required": [
+   "renovation-local-knowledge"
+  ],
+  "optional": [
+   "zhijian-expert-memory"
+  ]
+ },
+ "toolPolicy": {
+  "allowed": []
+ }
+}

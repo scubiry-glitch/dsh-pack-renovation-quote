@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "renovation/interview-record.schema.json",
+  "title": "装修访谈交接契约 interview-record",
+  "version": "0.1.0",
+  "type": "object",
+  "required": ["schema_version", "city", "area", "room_count", "house_status", "decoration_type", "payment_method", "pending_confirmations"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "0.1.0"},
+    "record_id": {"type": "string", "description": "记录唯一 id，如 IR-YYYYMMDD-XX"},
+    "source_transcript_ref": {"type": "string", "description": "逐字稿来源引用（文件/会话标识），不存客户敏感原文"},
+    "city": {"type": "string"},
+    "product": {"type": ["string", "null"], "description": "产品名；「煦风全案毛坯V1」类长名属 version 层"},
+    "version": {"type": ["string", "null"], "description": "版本编码，如 XFQAMPV1"},
+    "area": {"type": "number", "description": "面积；area_basis 注明建筑/套内；冲突时不取值"},
+    "area_basis": {"enum": ["gross", "internal", "unknown", "conflicted"]},
+    "room_count": {"type": ["integer", "string"], "description": "居室数；conflicted 时存描述"},
+    "house_status": {"enum": ["rough", "aged", "partial", "other", "conflicted"]},
+    "decoration_type": {"enum": ["full-case", "partial", "refresh", "other"]},
+    "property_code": {"type": ["string", "null"]},
+    "payment_method": {
+      "type": "object",
+      "properties": {
+        "kind": {"enum": ["full", "rent-installment", "loan", "undecided"]},
+        "rent_period_code": {"type": ["string", "null"], "description": "租金分期期数，传 period_code（先查 options/payment）"},
+        "down_payment_note": {"type": ["string", "null"]}
+      }
+    },
+    "extra_items_willingness": {"enum": ["yes", "no", "budget-limited", "undecided"]},
+    "extra_items_requested": {"type": "array", "items": {"type": "string"}},
+    "asset_context": {"type": ["object", "null"], "description": "资管背景：自住/出租诉求、期望租金、托管偏好；缺失为 null"},
+    "explicit_assumptions": {
+      "type": "array",
+      "items": {"type": "object", "required": ["field", "value", "source"],
+        "properties": {"field": {"type": "string"}, "value": {}, "source": {"const": "业务方提供，待核实"}}}
+    },
+    "pending_confirmations": {
+      "type": "array",
+      "items": {"type": "object", "required": ["field", "versions", "source"],
+        "properties": {"field": {"type": "string"}, "versions": {"type": "array", "items": {}}, "source": {"type": "string"}, "asked": {"type": "boolean"}}}
+    },
+    "follow_up_questions": {"type": "array", "items": {"type": "string"}, "description": "一轮清单式补问，逐项编号"}
+  },
+  "x-notes": [
+    "schema 版本化：破坏性变更须五技能同步（v0.7 规划 §四）",
+    "冲突信息一律进 pending_confirmations，不擅自取值",
+    "本文件不存客户敏感原文，脱敏责任在 t1 即完成"
+  ]
+}

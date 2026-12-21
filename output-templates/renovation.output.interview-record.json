@@ -1,0 +1,22 @@
+{
+ "id": "renovation.output.interview-record",
+ "version": "0.1.0",
+ "schemaVersion": 2,
+ "media": [
+  "json"
+ ],
+ "sections": [
+  {
+   "id": "interview-record 字段全集",
+   "required": true,
+   "requires": [
+    "source"
+   ]
+  }
+ ],
+ "renderModes": {
+  "final": {
+   "anonymize": false
+  }
+ }
+}

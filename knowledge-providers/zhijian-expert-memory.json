@@ -1,0 +1,13 @@
+{
+ "id": "zhijian-expert-memory",
+ "version": "0.1.0",
+ "schemaVersion": 2,
+ "kind": "files",
+ "capabilities": [
+  "read"
+ ],
+ "freshness": "static",
+ "scopes": [
+  "experts"
+ ]
+}

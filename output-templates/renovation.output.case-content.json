@@ -1,0 +1,68 @@
+{
+ "id": "renovation.output.case-content",
+ "version": "0.1.0",
+ "schemaVersion": 2,
+ "media": [
+  "markdown",
+  "html",
+  "pdf"
+ ],
+ "sections": [
+  {
+   "id": "案例摘要（脱敏）",
+   "required": true,
+   "requires": [
+    "source",
+    "caliber"
+   ]
+  },
+  {
+   "id": "标的与方案",
+   "required": true,
+   "requires": [
+    "source",
+    "caliber"
+   ]
+  },
+  {
+   "id": "数据支撑（智见数据带 provenance）",
+   "required": true,
+   "requires": [
+    "source",
+    "caliber"
+   ]
+  },
+  {
+   "id": "客户旅程（访谈→资管→报价）",
+   "required": true,
+   "requires": [
+    "source",
+    "caliber"
+   ]
+  },
+  {
+   "id": "关键决策点",
+   "required": true,
+   "requires": [
+    "source",
+    "caliber"
+   ]
+  },
+  {
+   "id": "数据来源清单",
+   "required": true,
+   "requires": [
+    "source",
+    "caliber"
+   ]
+  }
+ ],
+ "renderModes": {
+  "discussion": {
+   "anonymize": true
+  },
+  "final": {
+   "anonymize": false
+  }
+ }
+}

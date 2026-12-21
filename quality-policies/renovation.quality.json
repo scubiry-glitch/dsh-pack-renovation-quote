@@ -1,0 +1,135 @@
+{
+ "id": "renovation.quality",
+ "version": "0.1.0",
+ "schemaVersion": 2,
+ "maxRepairRounds": 2,
+ "gates": [
+  {
+   "id": "numbers-match",
+   "kind": "deterministic",
+   "severity": "hard",
+   "appliesTo": [
+    "renovation.output.proposal",
+    "renovation.output.interview-record"
+   ],
+   "description": "明细逐条 totalPrice=quantity×unitPrice；totalAmount=小计之和；回读 GET quote/:id 与服务端一致",
+   "phase": "data"
+  },
+  {
+   "id": "sku-source",
+   "kind": "deterministic",
+   "severity": "hard",
+   "appliesTo": [
+    "renovation.output.proposal"
+   ],
+   "description": "物料必须来自 materials 接口回执，不自造、不抄过期价目",
+   "phase": "data"
+  },
+  {
+   "id": "params-explicit",
+   "kind": "semantic",
+   "severity": "hard",
+   "appliesTo": [
+    "renovation.output.proposal"
+   ],
+   "description": "机器人参数全量显式传：recalculate 不沿用付款参数；selected_rent_period 传 period_code；增项挂标准分类且 material_code 属当前版本",
+   "phase": "compliance"
+  },
+  {
+   "id": "three-state-honesty",
+   "kind": "semantic",
+   "severity": "hard",
+   "appliesTo": [
+    "renovation.output.proposal",
+    "renovation.output.asset-manager",
+    "renovation.output.case-content"
+   ],
+   "description": "报错/待补/空序列三态如实：match-packages 空≠零价；编数字比不回答更严重",
+   "phase": "compliance"
+  },
+  {
+   "id": "interview-schema-complete",
+   "kind": "deterministic",
+   "severity": "hard",
+   "appliesTo": [
+    "renovation.output.interview-record"
+   ],
+   "description": "interview-record 符合 schema：必填字段齐、冲突进待确认项、不擅自取值",
+   "phase": "structure"
+  },
+  {
+   "id": "independent-review",
+   "kind": "semantic",
+   "severity": "hard",
+   "appliesTo": [
+    "renovation.output.proposal",
+    "renovation.output.asset-manager"
+   ],
+   "description": "writer 与 reviewer 不同会话；评审逐区域出具 located evidence；营销语气不豁免硬门",
+   "phase": "semantic"
+  },
+  {
+   "id": "provenance-bound",
+   "kind": "semantic",
+   "severity": "hard",
+   "appliesTo": [
+    "renovation.output.asset-manager",
+    "renovation.output.case-content"
+   ],
+   "description": "外部数据逐条 provenance 四要素（来源/口径/单位/截止日）；降级路径披露；资管对齐 zhijian-rent-pricing（挂牌成交分列、回本给算式、三方案同口径）",
+   "phase": "data"
+  },
+  {
+   "id": "case-authentic",
+   "kind": "semantic",
+   "severity": "hard",
+   "appliesTo": [
+    "renovation.output.case-content"
+   ],
+   "description": "案例真实可溯：引用报价单/报告必须有单据 id 与交付记录，不虚构不拼装",
+   "phase": "compliance"
+  },
+  {
+   "id": "persona-min-n",
+   "kind": "semantic",
+   "severity": "hard",
+   "appliesTo": [
+    "renovation.output.case-content"
+   ],
+   "description": "画像逐条标 n 与时间窗，n<5 不作画像结论；单案例写成「个案展示」",
+   "phase": "semantic"
+  },
+  {
+   "id": "pii-redaction",
+   "kind": "semantic",
+   "severity": "hard",
+   "appliesTo": [
+    "renovation.output.case-content",
+    "renovation.output.proposal"
+   ],
+   "description": "客户信息脱敏、房号可占位化；token 等凭据不落对外文档",
+   "phase": "compliance"
+  },
+  {
+   "id": "marketing-tone",
+   "kind": "semantic",
+   "severity": "soft",
+   "appliesTo": [
+    "renovation.output.proposal"
+   ],
+   "description": "v0.7 拍板面向客户营销：突出产品与套餐价值，语气友好；不夸大到与硬门数字冲突",
+   "phase": "style"
+  },
+  {
+   "id": "estimate-annotation",
+   "kind": "semantic",
+   "severity": "soft",
+   "appliesTo": [
+    "renovation.output.proposal",
+    "renovation.output.asset-manager"
+   ],
+   "description": "估算量标注「量房后调」；替代物料写明替换口径；单位换算标注；版本未覆盖的拆改增项显式披露「该增项暂不可报」",
+   "phase": "format"
+  }
+ ]
+}

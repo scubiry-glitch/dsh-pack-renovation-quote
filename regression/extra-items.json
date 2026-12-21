@@ -1,0 +1,22 @@
+{
+ "岩板餐桌": {
+  "material_code": "WZ-JJ-BJ-XF-XFQAMPV1-261026-00280",
+  "quantity": 1,
+  "unitPrice": 287.5
+ },
+ "软包仿皮铁腿餐椅": {
+  "material_code": "WZ-JJ-BJ-XF-XFQAMPV1-261026-00281",
+  "quantity": 1,
+  "unitPrice": 137.5
+ },
+ "三门风冷冰箱": {
+  "material_code": "WZ-JD-BJ-XF-XFQAMPV1-261026-00269",
+  "quantity": 1,
+  "unitPrice": 1500
+ },
+ "卧室双帘": {
+  "material_code": "WZ-RZ-BJ-XF-XFQAMPV1-261026-00266",
+  "quantity": 1,
+  "unitPrice": 620
+ }
+}

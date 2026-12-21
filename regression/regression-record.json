@@ -1,0 +1,44 @@
+{
+ "regression": "#7411 同参数重建回归验收（装修报价领域包 v0.1.0）",
+ "date": "2026-12-21",
+ "baseline": {
+  "id": 7411,
+  "city": "北京",
+  "product": "煦风",
+  "version": "XFQAMPV1",
+  "area": 85.5,
+  "room_count": 3,
+  "house_status": "毛坯",
+  "payment": "rent/18期/0首付",
+  "extra_items": 4,
+  "total_amount": 97114.13,
+  "breakdown": {
+   "base_package": "86㎡建筑面积3居室套餐 ¥86800",
+   "extras": [
+    "岩板餐桌 ¥287.5",
+    "软包仿皮铁腿餐椅 ¥137.5",
+    "三门风冷冰箱 ¥1500",
+    "卧室双帘 ¥620"
+   ],
+   "service_fee": "¥7769.13"
+  }
+ },
+ "rebuild": {
+  "generate_quote_id": 7422,
+  "steps": "generate-quote → recalculate(显式传全: area/room_count/house_status/payment_method/selected_rent_period=18m-20260730-171431/selected_down_payment_ratio=0/extra_items 全量)",
+  "property_code": "BJ-REG-7411-01"
+ },
+ "results": {
+  "G1_per_item_arithmetic": "PASS",
+  "G2_total_equals_subtotal_sum": "PASS",
+  "G3_line_by_line_vs_7411": "PASS",
+  "total_match": "97114.13 == 97114.13 PASS",
+  "monthly_rent": 5395.23
+ },
+ "cleanup": "测试单 #7422 已 DELETE（deleted:true）",
+ "notes": [
+  "recalculate 参数全量显式传纪律再次验证（付款参数不沿用）",
+  "增项 material_code 强校验通道正常：4 个增项均属 XFQAMPV1",
+  "回执文件存于 regression/ 目录"
+ ]
+}

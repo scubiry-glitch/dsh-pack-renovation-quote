@@ -1,0 +1,257 @@
+{
+ "id": "renovation.team.quote-flow",
+ "version": "0.1.0",
+ "schemaVersion": 2,
+ "parameters": {
+  "type": "object",
+  "properties": {
+   "transcript": {
+    "type": "string",
+    "description": "人工访谈逐字稿（客户对话/录音转写文本）；v0.7 拍板：由业务方提供，助手整理，不直接向终端客户问答"
+   },
+   "city": {
+    "type": "string",
+    "description": "标的所在城市"
+   },
+   "assetPurpose": {
+    "type": "string",
+    "description": "可选：自住/出租/资管测算背景，缺失时按纯报价流程走降级路径"
+   },
+   "asOfDate": {
+    "type": "string",
+    "description": "行情与样本基准日 YYYY-MM-DD"
+   }
+  },
+  "required": [
+   "transcript"
+  ]
+ },
+ "slots": [
+  {
+   "id": "role.interview",
+   "capabilities": [
+    "renovation.interview"
+   ],
+   "cardinality": {
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "role.asset",
+   "capabilities": [
+    "renovation.asset-analysis"
+   ],
+   "cardinality": {
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "role.quote",
+   "capabilities": [
+    "renovation.quote"
+   ],
+   "cardinality": {
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "role.review",
+   "capabilities": [
+    "renovation.review"
+   ],
+   "cardinality": {
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "role.bot",
+   "capabilities": [
+    "renovation.bot-ops"
+   ],
+   "cardinality": {
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "role.content",
+   "capabilities": [
+    "renovation.content"
+   ],
+   "cardinality": {
+    "min": 1,
+    "max": 1
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "id": "t1",
+   "role": "role.interview",
+   "dependsOn": [],
+   "inputs": [
+    {
+     "kind": "parameter",
+     "ref": "transcript"
+    },
+    {
+     "kind": "parameter",
+     "ref": "city"
+    }
+   ],
+   "allowedCapabilities": [],
+   "retryPolicy": "quality-repair",
+   "subject": "访谈逐字稿整理为 interview-record",
+   "description": "按 references/interview-record.schema.json 抽取 city/product/version/area/room_count/house_status/decoration_type/property_code/payment_method/extra_items 意愿；缺参生成补问清单交业务方；冲突进待确认项。产物 interview-record.json"
+  },
+  {
+   "id": "t2",
+   "role": "role.asset",
+   "dependsOn": [
+    "t1"
+   ],
+   "inputs": [
+    {
+     "kind": "task",
+     "ref": "t1"
+    }
+   ],
+   "allowedCapabilities": [],
+   "retryPolicy": "provider-only",
+   "subject": "资管投入回报测算（三方案对比与装档建议）",
+   "description": "按 references/asset-manager-template.md：结论先行（推荐方案+回本周期）/标的与假设/租金行情对标（挂牌成交分列，降级披露）/三方案年度净现金流对比/敏感性/风险与限制(KP)/证据清单。输出 recommended_scheme（装不装/装什么档）。降级路径：assetPurpose 缺失或纯自住时本任务标 skipped"
+  },
+  {
+   "id": "t3",
+   "role": "role.quote",
+   "dependsOn": [
+    "t1",
+    "t2"
+   ],
+   "inputs": [
+    {
+     "kind": "task",
+     "ref": "t1"
+    },
+    {
+     "kind": "task",
+     "ref": "t2"
+    }
+   ],
+   "allowedCapabilities": [],
+   "retryPolicy": "quality-repair",
+   "subject": "客户营销向方案报告（含自检）",
+   "description": "按 references/quote-proposal-template.md：结论先行（总价/月付，引用服务端 payment_breakdown）/产品与套餐价值/物料清单分表/付款方案对比/服务承诺与流程/风险与待确认/口径与假设。自检硬门：数字复算、SKU 来源、增项合法性。营销语气不豁免硬门"
+  },
+  {
+   "id": "t4",
+   "role": "role.review",
+   "dependsOn": [
+    "t3"
+   ],
+   "inputs": [
+    {
+     "kind": "task",
+     "ref": "t3"
+    }
+   ],
+   "allowedCapabilities": [],
+   "retryPolicy": "never",
+   "subject": "独立审核（数字复算/SKU/增项/口径）",
+   "description": "评审与主笔分离；复算明细与合计、核验物料来自 materials 接口、增项强校验；逐项 located evidence；needs_revision 时回 t3 修复"
+  },
+  {
+   "id": "t5",
+   "role": "role.bot",
+   "dependsOn": [
+    "t4"
+   ],
+   "inputs": [
+    {
+     "kind": "task",
+     "ref": "t4"
+    }
+   ],
+   "allowedCapabilities": [],
+   "retryPolicy": "provider-only",
+   "subject": "机器人出单与回读校验",
+   "description": "按 references/bot-conventions.md 与 knowledge/shared/quote-bot/ 最新文档：generate-quote→recalculate→GET quote 回读三项校验；422 类禁止重试创建；测试单用完即删"
+  },
+  {
+   "id": "t6",
+   "role": "role.content",
+   "dependsOn": [
+    "t5"
+   ],
+   "inputs": [
+    {
+     "kind": "task",
+     "ref": "t5"
+    }
+   ],
+   "allowedCapabilities": [],
+   "retryPolicy": "quality-repair",
+   "subject": "案例内容沉淀（个案展示）",
+   "description": "按 references/case-content-template.md：脱敏案例摘要/标的与方案/智见数据支撑（provenance）/客户旅程/关键决策点/来源清单；更新用户画像库时逐条标 n 与时间窗，n<5 不作画像结论；交付合规对齐状态看板规范"
+  }
+ ],
+ "gates": [
+  {
+   "policy": "renovation.quality",
+   "gate": "numbers-match"
+  },
+  {
+   "policy": "renovation.quality",
+   "gate": "sku-source"
+  },
+  {
+   "policy": "renovation.quality",
+   "gate": "params-explicit"
+  },
+  {
+   "policy": "renovation.quality",
+   "gate": "three-state-honesty"
+  },
+  {
+   "policy": "renovation.quality",
+   "gate": "interview-schema-complete"
+  },
+  {
+   "policy": "renovation.quality",
+   "gate": "independent-review"
+  },
+  {
+   "policy": "renovation.quality",
+   "gate": "provenance-bound"
+  },
+  {
+   "policy": "renovation.quality",
+   "gate": "case-authentic"
+  },
+  {
+   "policy": "renovation.quality",
+   "gate": "pii-redaction"
+  },
+  {
+   "policy": "renovation.quality",
+   "gate": "marketing-tone"
+  },
+  {
+   "policy": "renovation.quality",
+   "gate": "estimate-annotation"
+  }
+ ],
+ "deliverables": [
+  "interview-record.json",
+  "asset-manager-report",
+  "quote-proposal",
+  "quote-pdf",
+  "bot-quote-receipt",
+  "case-content-pdf",
+  "user-persona-update"
+ ]
+}
