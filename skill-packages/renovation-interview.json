@@ -1,12 +1,12 @@
 {
  "id": "renovation-interview",
  "name": "renovation-interview",
- "version": "0.2.4",
+ "version": "0.2.5",
  "schemaVersion": 2,
  "source": {
   "kind": "workspace",
   "root": "skills/renovation-interview",
-  "digest": "bc486cac5d680fd241a224da19d378101400496048af86cb9e81e2bd1bef13e9"
+  "digest": "10d55a7e7a3183db34a37265d195a919806b1f0618a7d5933a6c1c73f1410e45"
  },
  "contributions": {},
  "permissions": {

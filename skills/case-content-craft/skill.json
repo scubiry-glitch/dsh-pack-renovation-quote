@@ -1,12 +1,12 @@
 {
  "id": "case-content-craft",
  "name": "case-content-craft",
- "version": "0.2.4",
+ "version": "0.2.5",
  "schemaVersion": 2,
  "source": {
   "kind": "workspace",
   "root": "skills/case-content-craft",
-  "digest": "b19ce26c86f2a6ef9671103ad6348eaa3eabdf9829cb08d1a22538009ad1432a"
+  "digest": "5e646195d97ff160c3a12d0a3d1cd61e35584bd68b746bbbacbe4c6c1f46c378"
  },
  "contributions": {},
  "permissions": {

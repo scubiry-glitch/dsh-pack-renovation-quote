@@ -1,12 +1,12 @@
 {
  "id": "quote-proposal-craft",
  "name": "quote-proposal-craft",
- "version": "0.2.4",
+ "version": "0.2.5",
  "schemaVersion": 2,
  "source": {
   "kind": "workspace",
   "root": "skills/quote-proposal-craft",
-  "digest": "2faf9b01a4d96ac9e46eee656f9cbd0dc5c0ad70468d8cb3ea649decc9490caf"
+  "digest": "90573edfdc0bcd07c035acfb53efd572775b6612385c76011df8040dbf7f3a9e"
  },
  "contributions": {},
  "permissions": {
