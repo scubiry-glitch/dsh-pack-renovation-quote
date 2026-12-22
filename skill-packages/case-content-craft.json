@@ -1,17 +1,17 @@
 {
  "id": "case-content-craft",
  "name": "case-content-craft",
- "version": "0.2.5",
+ "version": "0.2.6",
  "schemaVersion": 2,
  "source": {
   "kind": "workspace",
   "root": "skills/case-content-craft",
-  "digest": "5e646195d97ff160c3a12d0a3d1cd61e35584bd68b746bbbacbe4c6c1f46c378"
+  "digest": "fba8960e7ea915642371f87e36323dbb56c05146cc0d514429fa7fba5a2394eb"
  },
  "contributions": {},
  "permissions": {
   "execScripts": [
-   "skills/case-content-craft/scripts/check.mjs"
+   "scripts/check.mjs"
   ],
   "internalOnly": true
  },
