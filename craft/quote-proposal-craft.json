@@ -1,0 +1,26 @@
+{
+ "schemaVersion": 1,
+ "description": "客户营销向装修方案报告：结论先行的总价/月付、物料清单、付款方案对比、机器人实时口径；数字复算/SKU 来源/增项合法性自检硬门与机器结构检查",
+ "applicability": [
+  "客户营销向装修报价方案报告（md/html/pdf/evidence 交付）",
+  "需要引用报价机器人实时总价与 payment_breakdown 并执行 numbers-match 自检硬门的报价报告"
+ ],
+ "artifactRoles": ["md", "html", "pdf", "evidence"],
+ "requires": [],
+ "conflicts": [],
+ "materials": [
+  {"id": "quote-proposal.skill", "path": "skills/quote-proposal-craft/SKILL.md", "roles": ["writer", "renderer", "reviewer"]},
+  {"id": "quote-proposal.template", "path": "references/quote-proposal-template.md", "roles": ["writer", "renderer"]},
+  {"id": "quote-proposal.bot-conventions", "path": "references/bot-conventions.md", "roles": ["reviewer"]},
+  {"id": "quote-proposal.pipeline-handoff", "path": "references/pipeline-handoff.md", "roles": ["writer"]},
+  {"id": "quote-proposal.checker", "path": "checks/quote-proposal-checker.mjs", "roles": []}
+ ],
+ "checks": [
+  {"id": "quote-proposal-report", "entrypoint": "skills/quote-proposal-craft/scripts/check.mjs", "version": "1.0.0",
+   "resultIds": ["quote-proposal-structure", "quote-proposal-ledger-binding"]}
+ ],
+ "reviewAreas": [
+  {"id": "quote-numbers", "description": "独立复算 totalPrice=quantity×unitPrice、totalAmount=小计之和，与服务端 GET quote/:id 回读一致；核 SKU 来源（materials 回执）、增项合法性（版本无此物料即不能报）与三态纪律。"},
+  {"id": "quote-render", "description": "核对模板章节顺序（结论先行→口径与假设）、口径与假设章完整、PDF 文本与哈希绑定；格式错误在渲染任务内修复。"}
+ ]
+}

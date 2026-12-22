@@ -1,0 +1,21 @@
+{
+ "id": "case-content-craft",
+ "name": "case-content-craft",
+ "version": "0.2.4",
+ "schemaVersion": 2,
+ "source": {
+  "kind": "workspace",
+  "root": "skills/case-content-craft",
+  "digest": "b19ce26c86f2a6ef9671103ad6348eaa3eabdf9829cb08d1a22538009ad1432a"
+ },
+ "contributions": {},
+ "permissions": {
+  "execScripts": [
+   "skills/case-content-craft/scripts/check.mjs"
+  ],
+  "internalOnly": true
+ },
+ "craft": {
+  "path": "craft/case-content-craft.json"
+ }
+}

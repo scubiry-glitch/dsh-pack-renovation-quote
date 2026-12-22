@@ -1,16 +1,21 @@
 {
  "id": "quote-proposal-craft",
  "name": "quote-proposal-craft",
- "version": "0.1.0",
+ "version": "0.2.4",
  "schemaVersion": 2,
  "source": {
   "kind": "workspace",
   "root": "skills/quote-proposal-craft",
-  "digest": "70dace298fa4c69cf824f86d3e8bd03bcfc3a021192e63219a59a6d1c9b399d1"
+  "digest": "2faf9b01a4d96ac9e46eee656f9cbd0dc5c0ad70468d8cb3ea649decc9490caf"
  },
  "contributions": {},
  "permissions": {
-  "execScripts": [],
+  "execScripts": [
+   "skills/quote-proposal-craft/scripts/check.mjs"
+  ],
   "internalOnly": true
+ },
+ "craft": {
+  "path": "craft/quote-proposal-craft.json"
  }
 }

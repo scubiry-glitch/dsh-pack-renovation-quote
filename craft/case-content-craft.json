@@ -1,0 +1,25 @@
+{
+ "schemaVersion": 1,
+ "description": "案例内容 PDF：自有已交付案例×智见数据的脱敏内容稿；案例真实可溯、画像 n≥5 纪律、逐条 provenance 与数据来源清单",
+ "applicability": [
+  "自有案例×智见数据的内容 PDF 交付（md/pdf/evidence）",
+  "需要案例真实可溯、用户画像聚合纪律（n<5 不得作画像结论）与脱敏合规的内容创作"
+ ],
+ "artifactRoles": ["md", "pdf", "evidence"],
+ "requires": [],
+ "conflicts": [],
+ "materials": [
+  {"id": "case-content.skill", "path": "skills/case-content-craft/SKILL.md", "roles": ["writer", "renderer", "reviewer"]},
+  {"id": "case-content.template", "path": "references/case-content-template.md", "roles": ["writer", "renderer"]},
+  {"id": "case-content.persona-schema", "path": "references/user-persona.schema.json", "roles": ["reviewer"]},
+  {"id": "case-content.checker", "path": "checks/case-content-checker.mjs", "roles": []}
+ ],
+ "checks": [
+  {"id": "case-content-report", "entrypoint": "skills/case-content-craft/scripts/check.mjs", "version": "1.0.0",
+   "resultIds": ["case-content-structure", "case-content-ledger-binding"]}
+ ],
+ "reviewAreas": [
+  {"id": "case-facts", "description": "核案例真实可溯（单据 id 与交付记录）、画像 n 值与时间窗（n<5 不作画像结论）、脱敏（姓名/联系方式/房号）、智见数据逐条 provenance 与来源清单一一对应。"},
+  {"id": "case-render", "description": "核对模板章节顺序（案例摘要→数据来源清单）、脱敏说明在场、PDF 文本与哈希绑定；格式错误在渲染任务内修复。"}
+ ]
+}

@@ -28,6 +28,21 @@ description: 报价交付全流程：客户营销向方案报告+自检硬门（
 
 按 references/bot-conventions.md 与 `knowledge/shared/quote-bot/` 最新文档执行（系统指令+数据模型 Schema+API 调用说明；后端更新只换共享文件，包不发版）。出单后回读校验三项全过才算完成；定稿单不可改，DELETE 仅草稿，测试单用完即删。回归基准：单据 #7411（煦风全案毛坯V1/85.5㎡/3居/18期0首付/4增项/¥97,114.13）。
 
+## 城市覆盖三层状态（v0.2.2 实证，成都轮）
+
+开单前按顺序判定城市状态，三层各自处理：
+1. **无在售版本**（options items 空）→ 占位，禁跨城借版本；
+2. **有版本缺物料层**（category 分类数 0，如成都暮语/澄舍）→ 物料库未建，档位判断+占位；
+3. **有物料缺匹配层**（`CONFIG_MISSING: missing_layers=["area_conversion_config"]`，如成都梵居/清舍）→ 出配置工单（样板照北京 XFQAMPV1 诊断结构：config_count/available_rooms/available_house_statuses/available_adapt_areas 40–260 逐平米），其余流程挂起。
+成都配置工单：im-meizu/deliverables/报价机器人-成都版本配置工单-20261222.md；配置完成后按工单第四节验收路径跑通并复算资管主表。
+
+## 出单演练教训（v0.2.1，2026-12-22，回执见 im-meizu/deliverables/出单演练回执_20261222）
+
+- **开单前先查城市覆盖**：`options?city=<城>` 返回 items 为空即该城市无在售版本——本轮杭州为空，钱江世纪城标的只能出「结构+占位」，不得跨城市借用版本报价（版本绑定城市物料价）。
+- **演练单生命周期**：generate-quote → GET 回读三项校验 → 归档回执 → DELETE 草稿（{id, deleted:true} 才算删净；GET 仍返回 draft 即未删）。回执归档目录与单据 id 一并记录。
+- **套餐树自带折减/增补项**：物料树含「少做一个厨房/卫生间/卧室」折减项与「功能空间超平米」加价项——档位间价差可由 recalculate 面积/居室变化表达，不手工拼快照。
+- **回归基准更新**：新增毛坯基准 #7428（煦风全案毛坯V1/90㎡/2居/全款/¥79,600）与老房基准 #7429（煦风全案老房V3/77㎡/2居/全款/¥97,900），两单回读一致后已删除，回执留档。
+
 ## 评审
 
 writer 与 reviewer 不同会话（quote-designer 主笔、quote-auditor 独立评审）；评审逐区域出具 located evidence，复算承重数字，核 SKU 来源与增项合法性。

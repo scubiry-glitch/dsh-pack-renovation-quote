@@ -1,12 +1,12 @@
 {
  "id": "renovation-quote-flow",
  "name": "renovation-quote-flow",
- "version": "0.1.0",
+ "version": "0.2.4",
  "schemaVersion": 2,
  "source": {
   "kind": "workspace",
   "root": "skills/renovation-quote-flow",
-  "digest": "0ff538921e4f742deb7ce8f44f0c4dc96d4e62ed05439822a3911d9704aa3028"
+  "digest": "137fbdd2a5d6d5fb101fe92f0f7ac944a422d904f297d49baffc5a5faf35e472"
  },
  "contributions": {},
  "permissions": {

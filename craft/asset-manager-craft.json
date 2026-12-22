@@ -1,0 +1,26 @@
+{
+ "schemaVersion": 1,
+ "description": "装修投入回报测算报告：出租方式三方案对比、租金锚挂牌/成交双列、回本周期算式可复算、敏感性三维度；工艺对齐 zhijian-rent-pricing（credit-policy 风格）",
+ "applicability": [
+  "装修投入回报测算报告（装不装/装什么档/回本周期，md/html/pdf/evidence 交付）",
+  "需要三方案年度净现金流对比、敏感性三维度与租金锚降级披露的资管报告"
+ ],
+ "artifactRoles": ["md", "html", "pdf", "evidence"],
+ "requires": [],
+ "conflicts": [],
+ "materials": [
+  {"id": "asset-manager.skill", "path": "skills/asset-manager-craft/SKILL.md", "roles": ["writer", "renderer", "reviewer"]},
+  {"id": "asset-manager.template", "path": "references/asset-manager-template.md", "roles": ["writer", "renderer", "reviewer"]},
+  {"id": "asset-manager.html-template", "path": "references/asset-manager-report-template-credit.html", "roles": ["renderer"]},
+  {"id": "asset-manager.pipeline-handoff", "path": "references/pipeline-handoff.md", "roles": ["writer"]},
+  {"id": "asset-manager.checker", "path": "checks/asset-manager-checker.mjs", "roles": []}
+ ],
+ "checks": [
+  {"id": "asset-manager-report", "entrypoint": "skills/asset-manager-craft/scripts/check.mjs", "version": "1.0.0",
+   "resultIds": ["asset-manager-structure", "asset-manager-ledger-binding"]}
+ ],
+ "reviewAreas": [
+  {"id": "asset-calculation", "description": "独立复算回本周期算式（投入÷ΔR→回本月数）与三方案年度净现金流；核租金锚挂牌/成交分列、层级降级披露、空置假设 min(deal_owner_avg_days,90) 与敏感性三维度齐全。"},
+  {"id": "asset-render", "description": "核对 credit-policy 模板结构、章节顺序、证据清单、PDF 文本与哈希绑定；格式错误在渲染任务内修复。"}
+ ]
+}

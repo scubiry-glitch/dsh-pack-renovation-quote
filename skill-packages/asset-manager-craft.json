@@ -1,0 +1,21 @@
+{
+ "id": "asset-manager-craft",
+ "name": "asset-manager-craft",
+ "version": "0.2.4",
+ "schemaVersion": 2,
+ "source": {
+  "kind": "workspace",
+  "root": "skills/asset-manager-craft",
+  "digest": "6e075178cbda8c4293ba8c00f696605c35ad4f787d7a5023f7198d7e5a5f867d"
+ },
+ "contributions": {},
+ "permissions": {
+  "execScripts": [
+   "skills/asset-manager-craft/scripts/check.mjs"
+  ],
+  "internalOnly": true
+ },
+ "craft": {
+  "path": "craft/asset-manager-craft.json"
+ }
+}

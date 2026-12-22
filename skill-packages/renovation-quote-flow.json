@@ -1,0 +1,16 @@
+{
+ "id": "renovation-quote-flow",
+ "name": "renovation-quote-flow",
+ "version": "0.2.4",
+ "schemaVersion": 2,
+ "source": {
+  "kind": "workspace",
+  "root": "skills/renovation-quote-flow",
+  "digest": "137fbdd2a5d6d5fb101fe92f0f7ac944a422d904f297d49baffc5a5faf35e472"
+ },
+ "contributions": {},
+ "permissions": {
+  "execScripts": [],
+  "internalOnly": true
+ }
+}
